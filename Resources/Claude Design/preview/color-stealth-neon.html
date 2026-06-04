@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:#000;}
+  .wrap{padding:20px 24px;font-family:var(--font-body);}
+  .row{display:flex;gap:10px;}
+  .sw{flex:1;border-radius:12px;height:78px;display:flex;flex-direction:column;
+      justify-content:flex-end;padding:10px;box-sizing:border-box;}
+  .sw .name{font:var(--type-label-medium);}
+  .sw .hex{font-family:var(--font-mono);font-size:10px;opacity:.85;margin-top:2px;}
+</style>
+</head>
+<body data-theme="stealth">
+  <div class="wrap">
+    <div class="row">
+      <div class="sw" style="background:#39FF14;color:#001500"><span class="name">Lime / Primary</span><span class="hex">#39FF14</span></div>
+      <div class="sw" style="background:#00E5FF;color:#002023"><span class="name">Cyan</span><span class="hex">#00E5FF</span></div>
+      <div class="sw" style="background:#C77DFF;color:#1A0033"><span class="name">Neon Purple</span><span class="hex">#C77DFF</span></div>
+      <div class="sw" style="background:#FF3D6E;color:#1A0008"><span class="name">Error</span><span class="hex">#FF3D6E</span></div>
+      <div class="sw" style="background:#0A0A0A;color:#fff;border:1px solid #2A2A2A"><span class="name">Surface</span><span class="hex">#0A0A0A</span></div>
+    </div>
+  </div>
+</body>
+</html>

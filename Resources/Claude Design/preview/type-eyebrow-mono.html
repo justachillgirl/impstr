@@ -1,0 +1,30 @@
+<!-- @dsCard group="Type" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:22px 24px;font-family:var(--font-body);color:var(--on-background);
+        display:flex;gap:40px;align-items:center;}
+  .block{display:flex;flex-direction:column;gap:8px;}
+  .meta{font-family:var(--font-mono);font-size:10px;color:var(--on-surface-variant);}
+  .eyebrow{font:var(--type-label-large);letter-spacing:1.5px;text-transform:uppercase;color:var(--primary);}
+  .mono{font-family:var(--font-mono);font-weight:700;font-size:52px;color:var(--on-background);font-variant-numeric:tabular-nums;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="block">
+      <span class="meta">Eyebrow — uppercase · 1.5px tracking</span>
+      <span class="eyebrow">The Secret Word Is</span>
+      <span class="eyebrow" style="color:var(--on-surface-variant)">Player 3 / 6</span>
+    </div>
+    <div class="block">
+      <span class="meta">JetBrains Mono — timers</span>
+      <span class="mono">02:59</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:20px 24px;font-family:var(--font-body);}
+  .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;}
+  .av{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font:var(--type-title-medium);color:rgba(0,0,0,.7);}
+  .tag{font:var(--type-label-small);text-transform:uppercase;letter-spacing:1.5px;
+       color:var(--on-surface-variant);margin:0 0 10px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag">Player accents — initials drawn black @ 70%</div>
+    <div class="grid">
+      <div class="av" style="background:var(--player-yellow)">A</div>
+      <div class="av" style="background:var(--player-purple)">B</div>
+      <div class="av" style="background:var(--player-red)">C</div>
+      <div class="av" style="background:var(--player-teal)">D</div>
+      <div class="av" style="background:var(--player-green)">E</div>
+      <div class="av" style="background:var(--player-orange)">F</div>
+      <div class="av" style="background:var(--player-blue)">G</div>
+      <div class="av" style="background:var(--player-pink)">H</div>
+    </div>
+  </div>
+</body>
+</html>

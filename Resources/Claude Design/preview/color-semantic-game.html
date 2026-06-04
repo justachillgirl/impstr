@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:20px 24px;font-family:var(--font-body);}
+  .row{display:flex;gap:12px;}
+  .sw{flex:1;border-radius:12px;height:84px;display:flex;flex-direction:column;
+      justify-content:flex-end;padding:12px;box-sizing:border-box;color:#000;}
+  .sw .name{font:var(--type-title-small);}
+  .sw .hex{font-family:var(--font-mono);font-size:10px;opacity:.7;margin-top:2px;}
+  .tag{font:var(--type-label-small);text-transform:uppercase;letter-spacing:1.5px;
+       color:var(--on-surface-variant);margin-bottom:12px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag">Theme-independent tactical signals</div>
+    <div class="row">
+      <div class="sw" style="background:var(--imposter-red);color:#fff"><span class="name">Imposter Red</span><span class="hex">#ef4444</span></div>
+      <div class="sw" style="background:var(--crewmate-green);color:#fff"><span class="name">Crewmate Green</span><span class="hex">#4CAF50</span></div>
+      <div class="sw" style="background:var(--cursor-blue);color:#fff"><span class="name">Cursor Blue</span><span class="hex">#3B82F6</span></div>
+    </div>
+  </div>
+</body>
+</html>

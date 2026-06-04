@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:22px 24px;font-family:var(--font-body);}
+  .tag{font:var(--type-label-small);text-transform:uppercase;letter-spacing:1.5px;color:var(--on-surface-variant);margin:0 0 14px;}
+  .split{height:56px;border-radius:12px;background:var(--surface-variant);color:var(--on-surface);
+         display:inline-flex;align-items:center;width:340px;overflow:hidden;}
+  .main{flex:1;display:flex;align-items:center;gap:10px;padding-left:16px;font:var(--type-title-medium);}
+  .sep{width:1px;height:32px;background:rgba(223,227,231,.2);}
+  .sec{width:56px;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(223,227,231,.8);}
+  .material-symbols-rounded{font-size:24px;}
+  .av{width:32px;height:32px;border-radius:50%;background:var(--player-blue);
+      display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.7);font:var(--type-label-medium);}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag">Split Button — main action + segmented edit</div>
+    <div class="split">
+      <div class="main"><span class="av">P</span>Player 1</div>
+      <div class="sep"></div>
+      <div class="sec"><span class="material-symbols-rounded">edit</span></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!-- @dsCard group="Spacing" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:22px 24px;font-family:var(--font-body);color:var(--on-background);}
+  .row{display:flex;align-items:flex-end;gap:18px;}
+  .item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .bar{background:var(--primary);border-radius:3px;width:100%;}
+  .lab{font-family:var(--font-mono);font-size:11px;color:var(--on-surface-variant);}
+  .name{font:var(--type-label-small);color:var(--on-surface-variant);}
+  .tag{font:var(--type-label-small);text-transform:uppercase;letter-spacing:1.5px;color:var(--on-surface-variant);margin:0 0 14px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag">4dp base grid</div>
+    <div class="row">
+      <div class="item"><div class="bar" style="height:4px;width:4px"></div><span class="lab">4</span><span class="name">xs</span></div>
+      <div class="item"><div class="bar" style="height:8px;width:8px"></div><span class="lab">8</span><span class="name">sm</span></div>
+      <div class="item"><div class="bar" style="height:12px;width:12px"></div><span class="lab">12</span><span class="name">md</span></div>
+      <div class="item"><div class="bar" style="height:16px;width:16px"></div><span class="lab">16</span><span class="name">lg</span></div>
+      <div class="item"><div class="bar" style="height:24px;width:24px"></div><span class="lab">24</span><span class="name">xl</span></div>
+      <div class="item"><div class="bar" style="height:32px;width:32px"></div><span class="lab">32</span><span class="name">xxl</span></div>
+    </div>
+  </div>
+</body>
+</html>

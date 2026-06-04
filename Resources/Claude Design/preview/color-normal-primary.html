@@ -1,0 +1,33 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:20px 24px;font-family:var(--font-body);}
+  .row{display:flex;gap:10px;}
+  .sw{flex:1;border-radius:12px;height:78px;display:flex;flex-direction:column;
+      justify-content:flex-end;padding:10px;box-sizing:border-box;}
+  .sw .name{font:var(--type-label-medium);}
+  .sw .hex{font-family:var(--font-mono);font-size:10px;opacity:.8;margin-top:2px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <div class="sw" style="background:var(--primary);color:var(--on-primary)">
+        <span class="name">Primary</span><span class="hex">#93CDF6</span></div>
+      <div class="sw" style="background:var(--primary-container);color:var(--on-primary-container)">
+        <span class="name">Primary Cont.</span><span class="hex">#004C6D</span></div>
+      <div class="sw" style="background:var(--secondary);color:var(--on-secondary)">
+        <span class="name">Secondary</span><span class="hex">#B6C9D8</span></div>
+      <div class="sw" style="background:var(--tertiary);color:var(--on-tertiary)">
+        <span class="name">Tertiary</span><span class="hex">#CDC0E9</span></div>
+      <div class="sw" style="background:var(--error);color:var(--on-error)">
+        <span class="name">Error</span><span class="hex">#FFB4AB</span></div>
+    </div>
+  </div>
+</body>
+</html>

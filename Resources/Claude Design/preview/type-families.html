@@ -1,0 +1,31 @@
+<!-- @dsCard group="Type" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:20px 24px;font-family:var(--font-body);color:var(--on-background);
+        display:flex;flex-direction:column;gap:14px;}
+  .fam{display:flex;align-items:baseline;gap:16px;}
+  .meta{font-family:var(--font-mono);font-size:10px;color:var(--on-surface-variant);width:150px;flex:none;}
+  .pop{font-family:"Poppins";font-weight:700;font-size:26px;}
+  .int{font-family:"Inter";font-weight:600;font-size:26px;color:var(--on-surface-variant);}
+  .rob{font-family:"Roboto";font-weight:700;font-size:26px;color:var(--on-surface-variant);}
+  .mono{font-family:"JetBrains Mono";font-weight:700;font-size:26px;}
+  .pill{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+        border-radius:4px;padding:2px 6px;vertical-align:middle;margin-left:8px;}
+  .active{background:var(--primary-container);color:var(--on-primary-container);}
+  .avail{background:var(--surface-container-high);color:var(--on-surface-variant);}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="fam"><span class="meta">Display + Body + Logo</span><span class="pop">Poppins<span class="pill active">Shipped</span></span></div>
+    <div class="fam"><span class="meta">Timers / numeric</span><span class="mono">JetBrains Mono<span class="pill active">Active</span></span></div>
+    <div class="fam"><span class="meta">Intended body</span><span class="int">Inter<span class="pill avail">Available</span></span></div>
+    <div class="fam"><span class="meta">Intended logo</span><span class="rob">Roboto<span class="pill avail">Available</span></span></div>
+  </div>
+</body>
+</html>

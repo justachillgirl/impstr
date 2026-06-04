@@ -1,0 +1,37 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,1">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:22px 24px;font-family:var(--font-body);display:flex;gap:16px;}
+  .card{flex:1;border-radius:16px;padding:18px;box-sizing:border-box;position:relative;
+        display:flex;align-items:center;gap:14px;min-height:84px;}
+  .default{background:var(--surface);border:1px solid var(--outline-variant);}
+  .selected{background:var(--primary-container);border:1px solid var(--primary);}
+  .av{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;
+      justify-content:center;color:rgba(0,0,0,.7);font:var(--type-title-medium);}
+  .name{font:var(--type-title-medium);color:var(--on-surface);}
+  .sub{font:var(--type-body-small);color:var(--on-surface-variant);}
+  .check{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;
+         background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;}
+  .material-symbols-rounded{font-size:18px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card default">
+      <div class="av" style="background:var(--player-teal)">D</div>
+      <div><div class="name">Dana</div><div class="sub">Tap to select</div></div>
+    </div>
+    <div class="card selected">
+      <div class="av" style="background:var(--player-orange)">F</div>
+      <div><div class="name" style="color:var(--on-primary-container)">Finn</div><div class="sub" style="color:var(--on-primary-container)">Selected</div></div>
+      <div class="check"><span class="material-symbols-rounded">check</span></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:20px 24px;font-family:var(--font-body);}
+  .row{display:flex;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--outline-variant);}
+  .sw{flex:1;height:92px;display:flex;flex-direction:column;justify-content:flex-end;
+      padding:10px;box-sizing:border-box;color:var(--on-surface);}
+  .sw .name{font:var(--type-label-small);}
+  .sw .hex{font-family:var(--font-mono);font-size:9px;opacity:.7;margin-top:2px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <div class="sw" style="background:var(--surface-container-lowest)"><span class="name">Lowest</span><span class="hex">#0A0F12</span></div>
+      <div class="sw" style="background:var(--surface-container-low)"><span class="name">Low</span><span class="hex">#181C20</span></div>
+      <div class="sw" style="background:var(--surface-container)"><span class="name">Container</span><span class="hex">#1C2024</span></div>
+      <div class="sw" style="background:var(--surface-container-high)"><span class="name">High</span><span class="hex">#262A2E</span></div>
+      <div class="sw" style="background:var(--surface-container-highest)"><span class="name">Highest</span><span class="hex">#313539</span></div>
+    </div>
+  </div>
+</body>
+</html>

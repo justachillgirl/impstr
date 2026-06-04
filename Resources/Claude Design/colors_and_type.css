@@ -1,0 +1,377 @@
+/* ============================================================================
+   IMPSTR — Colors & Type Foundations
+   ----------------------------------------------------------------------------
+   Source of truth: app/src/main/java/com/game/impstr/ui/theme/
+     Color.kt · DesignSystem.kt · Type.kt · Shapes.kt · Theme.kt
+
+   IMPSTR ships TWO complete themes that swap the entire palette:
+     • NORMAL  — Material Design 3 "Expressive" dark scheme. Calm friendly blue.
+     • STEALTH — Neon cyberpunk on pure black. Lime / cyan / neon-purple.
+
+   The app is ALWAYS dark. There is a light scheme in code for completeness, but
+   it is never rendered. Build dark by default.
+
+   Use the [data-theme="stealth"] selector (or add the class to a wrapper) to
+   flip every semantic token to the Stealth palette.
+   ============================================================================ */
+
+/* ---- Fonts --------------------------------------------------------------- */
+/* SHIPPED REALITY: the app uses Poppins for EVERYTHING (display, body, logo).
+   Type.kt's ORIGINAL INTENT was Inter for body + Roboto for the logo, but those
+   .ttf files crashed at runtime, so the code sets `BodyFont = DisplayFont` and
+   `LogoFont = DisplayFont` (both Poppins). JetBrains Mono is used for
+   monospaced/numeric contexts (timers, codes).
+
+   All four families ship in the repo's res/font and are self-hosted below.
+   Inter & Roboto are wired and AVAILABLE via the optional --font-*-intended
+   vars if you want to restore the original design intent — but the active
+   --font-display / --font-body keep Poppins to match what users actually see. */
+
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/poppins_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/poppins_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/poppins_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/poppins_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains_mono_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains_mono_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains_mono_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Inter — ORIGINAL-INTENT body family (self-hosted, available, not active) */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Roboto — ORIGINAL-INTENT logo family (self-hosted, available, not active) */
+@font-face {
+  font-family: "Roboto";
+  src: url("fonts/roboto_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("fonts/roboto_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("fonts/roboto_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  /* ===== Font families ===== */
+  --font-display: "Poppins", "Google Sans", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  /* Original-intent families — available, not active. Swap into --font-body /
+     a logo style to restore the pre-crash design intent. */
+  --font-body-intended: "Inter", system-ui, sans-serif;
+  --font-logo-intended: "Roboto", system-ui, sans-serif;
+
+  /* ===== Type scale (Material 3 expressive — px from .sp) ===== */
+  /* Display — large, impactful (Bold 700) */
+  --type-display-large: 700 57px/64px var(--font-display);
+  --type-display-medium: 700 45px/52px var(--font-display);
+  --type-display-small: 700 36px/44px var(--font-display);
+  /* Headline — section headers (SemiBold 600) */
+  --type-headline-large: 600 32px/40px var(--font-display);
+  --type-headline-medium: 600 28px/36px var(--font-display);
+  --type-headline-small: 600 24px/32px var(--font-display);
+  /* Title — emphasized text (SemiBold 600) */
+  --type-title-large: 600 22px/28px var(--font-body);
+  --type-title-medium: 600 16px/24px var(--font-body);
+  --type-title-small: 600 14px/20px var(--font-body);
+  /* Body — main content (Regular 400) */
+  --type-body-large: 400 16px/24px var(--font-body);
+  --type-body-medium: 400 14px/20px var(--font-body);
+  --type-body-small: 400 12px/16px var(--font-body);
+  /* Label — UI labels & buttons (SemiBold 600) */
+  --type-label-large: 600 14px/20px var(--font-body);
+  --type-label-medium: 600 12px/16px var(--font-body);
+  --type-label-small: 600 11px/16px var(--font-body);
+
+  /* tracking used on overline/eyebrow labels */
+  --tracking-label: 0.5px;
+  --tracking-eyebrow: 1.5px; /* uppercase phase headers, e.g. "DISCUSSION PHASE" */
+
+  /* ===== Spacing — 4dp base grid ===== */
+  --space-xs: 4px;
+  --space-sm: 8px;   /* tightly related */
+  --space-md: 12px;  /* standard separation */
+  --space-lg: 16px;  /* standard separation, higher */
+  --space-xl: 24px;  /* distinct sections + screen padding */
+  --space-xxl: 32px;
+  --screen-padding: 24px;
+
+  /* ===== Corner radii (Shapes.kt) ===== */
+  --radius-xs: 4px;   /* badges */
+  --radius-sm: 8px;
+  --radius-md: 12px;  /* buttons, cards (MD3 .medium) */
+  --radius-lg: 16px;  /* prominent cards (MD3 .large) */
+  --radius-xl: 28px;  /* bottom bars, dialogs, sheets (MD3 .extraLarge) */
+  --radius-full: 999px;
+
+  /* ===== Component sizes ===== */
+  --button-height: 48px;   /* primary actions */
+  --touch-target: 48px;    /* accessibility floor */
+  --action-bar-height: 56px; /* split buttons, bottom bar buttons */
+  --icon-size: 24px;
+  --avatar-lg: 72px;
+  --avatar-md: 48px;
+  --avatar-sm: 40px;
+  --timer-outer: 280px;
+  --timer-inner: 240px;
+
+  /* ===== Content emphasis opacities (Alpha) ===== */
+  --alpha-high: 0.87;
+  --alpha-medium: 0.60;
+  --alpha-disabled: 0.38;
+  --alpha-divider: 0.12;
+
+  /* ===== Motion (Anim) ===== */
+  --dur-fast: 200ms;
+  --dur-medium: 300ms;
+  --dur-card-flip: 300ms; /* FlipCard component uses 400ms */
+  --ease-emphasized: cubic-bezier(0.4, 0, 0.2, 1);   /* fast-out slow-in */
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);     /* linear-out slow-in */
+  /* Spring physics: Compose DampingRatioMediumBouncy on role reveal & results */
+
+  /* ===== Elevation (tonal — surfaces brighten, no hard shadows) ===== */
+  --elev-none: 0px;
+  --elev-base: 1px;
+  --elev-slight: 3px;
+  --elev-high: 6px;
+  --elev-max: 8px;
+}
+
+/* ==========================================================================
+   NORMAL THEME — Material Design 3 Expressive (dark). The default.
+   ========================================================================== */
+:root,
+[data-theme="normal"] {
+  /* Brand cursor accent (logo + text highlights) */
+  --brand-cursor: #3B82F6;
+
+  /* Primary */
+  --primary: #93CDF6;
+  --on-primary: #00344C;
+  --primary-container: #004C6D;
+  --on-primary-container: #C8E6FF;
+  /* Secondary */
+  --secondary: #B6C9D8;
+  --on-secondary: #21323E;
+  --secondary-container: #384956;
+  --on-secondary-container: #D2E5F5;
+  /* Tertiary */
+  --tertiary: #CDC0E9;
+  --on-tertiary: #342B4B;
+  --tertiary-container: #4B4263;
+  --on-tertiary-container: #E9DDFF;
+  /* Error */
+  --error: #FFB4AB;
+  --on-error: #690005;
+  --error-container: #93000A;
+  --on-error-container: #FFDAD6;
+
+  /* Background + surface (AMOLED-friendly deep navy-black) */
+  --background: #101417;
+  --on-background: #DFE3E7;
+  --surface: #101417;
+  --on-surface: #DFE3E7;
+  --surface-variant: #41484D;
+  --on-surface-variant: #C1C7CE;
+  --outline: #8B9198;
+  --outline-variant: #41484D;
+
+  /* Tonal surface containers — lowest → highest */
+  --surface-container-lowest: #0A0F12;
+  --surface-container-low: #181C20;
+  --surface-container: #1C2024;
+  --surface-container-high: #262A2E;
+  --surface-container-highest: #313539;
+
+  /* Scrim */
+  --scrim: rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   STEALTH THEME — Neon Cyberpunk. Pure black canvas, high-luminance accents.
+   All foreground tokens verified ≥ WCAG AA (4.5:1) on black.
+   ========================================================================== */
+[data-theme="stealth"] {
+  --brand-cursor: #39FF14; /* lime takes over the cursor accent in stealth */
+
+  /* Primary = lime (16:1 on black) */
+  --primary: #39FF14;
+  --on-primary: #001500;
+  --primary-container: #0B3D0A;
+  --on-primary-container: #B9FFB0;
+  /* Secondary = soft neon purple (~7.5:1) */
+  --secondary: #C77DFF;
+  --on-secondary: #1A0033;
+  --secondary-container: #1F1F1F;
+  --on-secondary-container: #C77DFF;
+  /* Tertiary = cyan (~13:1) */
+  --tertiary: #00E5FF;
+  --on-tertiary: #002023;
+  --tertiary-container: #141414;
+  --on-tertiary-container: #00E5FF;
+  /* Error = neon pink-red (~6:1) */
+  --error: #FF3D6E;
+  --on-error: #1A0008;
+  --error-container: #5C0019;
+  --on-error-container: #FFB3C2;
+
+  --background: #000000;
+  --on-background: #FFFFFF;
+  --surface: #0A0A0A;
+  --on-surface: #FFFFFF;
+  --surface-variant: #1A1A1A;
+  --on-surface-variant: #CFCFCF;
+  --outline: #7A7A7A;
+  --outline-variant: #2A2A2A;
+
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0A0A0A;
+  --surface-container: #141414;
+  --surface-container-high: #1F1F1F;
+  --surface-container-highest: #1A1A1A;
+
+  --scrim: rgba(0, 0, 0, 0.85);
+
+  /* Decorative-only neons — DO NOT draw text directly on these (fail AA alone) */
+  --stealth-neon-purple-bright: #B026FF;
+  --stealth-violet: #8A2BE2;
+}
+
+/* ==========================================================================
+   SEMANTIC GAME COLORS (GameColors) — theme-independent, used literally.
+   These do NOT swap with the theme; they are tactical signal colors.
+   ========================================================================== */
+:root {
+  --imposter-red: #ef4444;
+  --imposter-red-dim: rgba(239, 68, 68, 0.7);
+  --crewmate-green: #4CAF50;
+  --crewmate-green-bright: #22c55e; /* result-screen win color */
+  --cursor-blue: #3B82F6;
+
+  /* Role-reveal card gradients (vertical, top → bottom) */
+  --card-gradient-blue: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+  --card-gradient-red: linear-gradient(180deg, #450a0a 0%, #000000 100%);
+  /* Victory screen background washes (over the surface bg) */
+  --win-green-start: #064e3b;
+  --win-red-start: #7f1d1d;
+}
+
+/* ==========================================================================
+   PLAYER ACCENT PALETTES — assigned round-robin to avatars.
+   Vibrant fills; ALWAYS draw initials in black @ 70% on top (not white).
+   ========================================================================== */
+:root {
+  --player-yellow: #FFD54F;
+  --player-purple: #BA68C8;
+  --player-red: #E57373;
+  --player-teal: #4DB6AC;
+  --player-green: #AED581;
+  --player-orange: #FFB74D;
+  --player-blue: #64B5F6;
+  --player-pink: #F06292;
+
+  /* Stealth-mode player palette (each ≥ 4.5:1 on black) */
+  --player-s-lime: #39FF14;
+  --player-s-cyan: #00E5FF;
+  --player-s-purple: #C77DFF;
+  --player-s-yellow: #FFE600;
+  --player-s-pink: #FF6EC7;
+  --player-s-orange: #FF9F1C;
+  --player-s-aqua: #7FFFD4;
+  --player-s-red: #FF3D6E;
+}
+
+/* ==========================================================================
+   SEMANTIC ELEMENT STYLES — ready-to-use classes mirroring app patterns.
+   ========================================================================== */
+body {
+  background: var(--background);
+  color: var(--on-background);
+  font: var(--type-body-large);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1 { font: var(--type-display-small); color: var(--on-background); margin: 0; }
+h2 { font: var(--type-headline-medium); color: var(--on-background); margin: 0; }
+h3 { font: var(--type-headline-small); color: var(--on-background); margin: 0; }
+h4 { font: var(--type-title-large); color: var(--on-background); margin: 0; }
+p  { font: var(--type-body-large); color: var(--on-surface-variant); margin: 0; }
+
+/* Eyebrow / phase header — uppercase, tracked, label-large */
+.eyebrow {
+  font: var(--type-label-large);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

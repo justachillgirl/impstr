@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+<style>
+  html,body{margin:0;background:var(--background);}
+  .wrap{padding:22px 24px;font-family:var(--font-body);display:flex;gap:16px;}
+  .info{flex:1;border-radius:12px;padding:16px;box-sizing:border-box;color:#000;
+        height:112px;display:flex;flex-direction:column;justify-content:space-between;}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .k{font:var(--type-label-small);text-transform:uppercase;letter-spacing:1px;color:rgba(0,0,0,.6);font-weight:700;}
+  .v{font:var(--type-headline-small);color:#000;}
+  .sub{font:var(--type-label-medium);color:rgba(0,0,0,.5);margin-top:2px;}
+  .material-symbols-rounded{font-size:20px;color:rgba(0,0,0,.7);}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="info" style="background:var(--player-yellow)">
+      <div class="top"><span class="k">Players</span><span class="material-symbols-rounded">person</span></div>
+      <div><div class="v">1/6</div><div class="sub">Imposters</div></div>
+    </div>
+    <div class="info" style="background:var(--player-teal)">
+      <div class="top"><span class="k">Category</span><span class="material-symbols-rounded">category</span></div>
+      <div><div class="v">Animals</div></div>
+    </div>
+  </div>
+</body>
+</html>
