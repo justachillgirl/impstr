@@ -8,15 +8,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; }
+  html, body { margin: 0; height: 100%; }
   body {
     background:
       radial-gradient(ellipse 1200px 600px at 50% -5%, rgba(26,39,48,0.7) 0%, transparent 60%),
       #06080a;
     display: flex; align-items: center; justify-content: center;
-    min-height: 100vh;
+    min-height: 100vh; overflow: hidden;
   }
-  /* Scale device to fit viewport — 860px frame in any height */
+  /* Scale device to fit viewport */
   #root {
     transform-origin: center center;
   }
@@ -57,5 +57,23 @@
   <script type="text/babel" src="RoleRevealScreen.jsx"></script>
   <script type="text/babel" src="PlayScreens.jsx"></script>
   <script type="text/babel" src="App.jsx"></script>
+
+  <script>
+    // Scale the device frame to fit any viewport
+    function scaleDevice() {
+      var root = document.getElementById('root');
+      if (!root) return;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var scale = Math.min(vw / 460, vh / 940, 1);
+      root.style.transform = 'scale(' + scale + ')';
+    }
+    window.addEventListener('resize', scaleDevice);
+    // Run after Babel scripts render
+    var _so = new MutationObserver(function() {
+      if (document.getElementById('root').children.length) { scaleDevice(); _so.disconnect(); }
+    });
+    _so.observe(document.getElementById('root'), { childList: true });
+    window.addEventListener('load', scaleDevice);
+  </script>
 </body>
 </html>
